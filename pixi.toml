@@ -1,0 +1,51 @@
+[workspace]
+name = "barepiphany"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "linux-aarch64"]
+
+[target.linux.dependencies]
+cmake = ">=3.20,<5"
+curl = ">=8,<9"
+cxx-compiler = ">=1,<2"
+git = ">=2,<3"
+make = ">=4,<5"
+python = ">=3.10,<3.14"
+
+[tasks]
+circle-detector = "sh scripts/arm.sh circle-detector"
+vision-chat = "make -s build/vision-chat && ./build/vision-chat"
+detector = "sh scripts/detector-model.sh && sh scripts/ncnn.sh && make detector"
+detect = "./build/detect"
+deps = "sh scripts/dependencies.sh"
+models = "sh scripts/models.sh"
+runtime = "make runtime"
+linux = "make linux"
+baremetal = "sh scripts/arm.sh baremetal"
+camera = "sh scripts/arm.sh camera"
+ethernet = "sh scripts/arm.sh ethernet"
+qwen = "sh scripts/arm.sh qwen"
+scene = "sh scripts/arm.sh scene"
+test = "make test"
+test-arm64 = "sh scripts/arm.sh test"
+chat = "./build/chat"
+score = "python3 tests/check_chat.py"
+
+# Use the same Linux build and executable paths from PowerShell.
+[target.win-64.tasks]
+circle-detector = "wsl.exe -d Ubuntu --exec sh scripts/arm.sh circle-detector"
+vision-chat = "wsl.exe -d Ubuntu --exec make -s build/vision-chat && wsl.exe -d Ubuntu --exec ./build/vision-chat"
+detector = "wsl.exe -d Ubuntu --exec sh scripts/detector-model.sh && wsl.exe -d Ubuntu --exec sh scripts/ncnn.sh && wsl.exe -d Ubuntu --exec make detector"
+detect = "wsl.exe -d Ubuntu --exec ./build/detect"
+deps = "wsl.exe -d Ubuntu --exec sh scripts/dependencies.sh"
+models = "wsl.exe -d Ubuntu --exec sh scripts/models.sh"
+runtime = "wsl.exe -d Ubuntu --exec make runtime"
+linux = "wsl.exe -d Ubuntu --exec make linux"
+baremetal = "wsl.exe -d Ubuntu --exec sh scripts/arm.sh baremetal"
+camera = "wsl.exe -d Ubuntu --exec sh scripts/arm.sh camera"
+ethernet = "wsl.exe -d Ubuntu --exec sh scripts/arm.sh ethernet"
+qwen = "wsl.exe -d Ubuntu --exec sh scripts/arm.sh qwen"
+scene = "wsl.exe -d Ubuntu --exec sh scripts/arm.sh scene"
+test = "wsl.exe -d Ubuntu --exec make test"
+test-arm64 = "wsl.exe -d Ubuntu --exec sh scripts/arm.sh test"
+chat = "wsl.exe -d Ubuntu --exec ./build/chat"
+score = "wsl.exe -d Ubuntu --exec python3 tests/check_chat.py"

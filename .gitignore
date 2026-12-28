@@ -1,0 +1,9 @@
+/.pixi/
+/build/
+/models/
+/results/*
+!/results/pi4-circle-qwen.csv
+/plans/
+/agent.md
+/third_party/
+__pycache__/

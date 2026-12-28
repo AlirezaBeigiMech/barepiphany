@@ -1,0 +1,16 @@
+scenario,prompt_tokens,reply_tokens,cores,clock_mhz,first_token_s,total_s,prompt_tokens_per_s,reply_tokens_per_s,temperature_c,answer
+baseline,32,32,4,1500,5.274,16.644,6.067,2.727,72,
+3 cores,32,24,3,1500,6.961,14.914,4.597,2.892,73,
+2 cores,32,24,2,1500,10.045,20.601,3.186,2.179,73,
+1 core,32,16,1,1500,19.755,32.719,1.62,1.157,72,
+4 cores at 600 MHz,32,16,4,600,12.965,22.031,2.468,1.655,67,
+prompt 128,128,32,4,1500,20.811,32.634,6.151,2.622,74,
+prompt 512,512,32,4,1500,84.23,96.044,6.079,2.624,80,
+prompt 1024,1024,32,4,1500,180.864,193.049,5.662,2.544,81,
+long reply,32,256,4,1500,5.49,102.338,5.829,2.633,81,
+baseline repeated,32,32,4,1500,5.431,17.241,5.892,2.625,81,
+chat: greeting,30,17,4,1500,4.931,10.96,6.084,2.654,80,"I'm doing well, thanks for asking! How can I help you today?"
+chat: fact,37,8,4,1500,6.059,8.695,6.107,2.656,79,The capital of France is Paris.
+chat: explanation,31,29,4,1500,5.105,15.654,6.072,2.654,79,Autofocus is a camera system that automatically adjusts the lens focus to keep a subject sharp by detecting changes in the image's focus points.
+chat: arithmetic,40,3,4,1500,6.528,7.284,6.127,2.648,79,42
+chat: detections,51,15,4,1500,8.34,13.618,6.115,2.653,79,There are **two cups**. The bottle is on the **right**.

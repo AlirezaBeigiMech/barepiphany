@@ -1,0 +1,14 @@
+Remember the word "lemon". Reply only with OK.
+Which word did I ask you to remember? Answer with just the word.
+/clear
+/image tests/sign.png
+Read this sign. Reply only with the exact text.
+/clear
+/image tests/left.png
+/image tests/right.png
+Which direction did the red circle move between these two frames? Reply only with left or right.
+/clear
+/image tests/right.png
+/image tests/left.png
+Which direction did the red circle move between these two frames? Reply only with left or right.
+/quit
