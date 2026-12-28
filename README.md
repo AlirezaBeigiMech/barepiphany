@@ -4,6 +4,14 @@
 
 BarePiphany runs a 2-billion-parameter language model, an object detector and a live camera directly on the Pi's hardware. There is no Linux underneath, only small kernels built on the [Circle](https://github.com/rsta2/circle) bare-metal framework. The same chat and detection workloads also run on Linux for comparison.
 
+![Qwen3.5-2B answering three questions on a bare-metal Raspberry Pi 4B](docs/llm.gif)
+
+*Replay of answers and timings from the Pi benchmark, at 2× speed. The current version is faster.*
+
+![Raw camera frames becoming a color preview on the PC](docs/camera.gif)
+
+*Illustration of the camera path from the sensor to the PC.*
+
 ## What works
 
 | Feature | Bare metal | Linux |
